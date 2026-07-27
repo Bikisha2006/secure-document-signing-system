@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+
+{% block title %}Register{% endblock %}
+
+{% block content %}
+
+<div class="auth-card">
+
+    <div class="auth-header">
+
+        <h2 class="auth-title">
+            <i class="fas fa-user-plus"></i>
+            Create Account
+        </h2>
+
+        <p class="mb-0">
+            Secure Document Signing System
+        </p>
+
+    </div>
+
+    <div class="auth-body">
+
+        <form method="POST">
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Username
+                </label>
+
+                <input
+                    type="text"
+                    name="username"
+                    class="form-control"
+                    placeholder="Choose a username"
+                    required>
+
+            </div>
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Email Address
+                </label>
+
+                <input
+                    type="email"
+                    name="email"
+                    class="form-control"
+                    placeholder="Enter your email"
+                    required>
+
+            </div>
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Password
+                </label>
+
+                <input
+                    type="password"
+                    name="password"
+                    class="form-control"
+                    placeholder="Create a password"
+                    required>
+
+            </div>
+
+            <div class="mb-4">
+
+                <label class="form-label">
+                    Role
+                </label>
+
+                <select
+                    name="role"
+                    class="form-select"
+                    required>
+
+                    <option value="user">User</option>
+                    <option value="admin">Admin</option>
+
+                </select>
+
+            </div>
+
+            <div class="d-grid">
+
+                <button
+                    type="submit"
+                    class="btn btn-success btn-lg">
+
+                    <i class="fas fa-user-plus"></i>
+                    Create Account
+
+                </button>
+
+            </div>
+
+        </form>
+
+        <hr>
+
+        <p class="text-center mb-0">
+
+            Already have an account?
+
+            <a href="{{ url_for('login') }}">
+                Login Here
+            </a>
+
+        </p>
+
+    </div>
+
+</div>
+
+{% endblock %}

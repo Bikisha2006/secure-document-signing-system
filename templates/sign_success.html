@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Success{% endblock %}
+{% block content %}
+<div class="alert alert-success"><h4>Document Signed Successfully!</h4></div>
+<div class="card mb-3">
+    <div class="card-body">
+        <h5>SHA-256 Hash:</h5><code>{{ document.sha256_hash }}</code>
+        <h5 class="mt-3">Signature (Hex):</h5><code style="word-break: break-all;">{{ signature }}</code>
+    </div>
+</div>
+<div class="card text-center">
+    <div class="card-body">
+        <h5>QR Code for Verification</h5>
+        <img src="data:image/png;base64,{{ qr_code }}" alt="QR Code" class="img-fluid" style="max-width: 200px;">
+    </div>
+</div>
+<div class="mt-3"><a href="{{ url_for('dashboard') }}" class="btn btn-primary">Back to Dashboard</a></div>
+{% endblock %}

@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block title %}Login{% endblock %}
+
+{% block content %}
+
+<div class="auth-card">
+
+    <div class="auth-header">
+
+        <h2 class="auth-title">
+            <i class="fas fa-sign-in-alt"></i>
+            Login
+        </h2>
+
+        <p class="mb-0">
+            Secure Document Signing System
+        </p>
+
+    </div>
+
+    <div class="auth-body">
+
+        <form method="POST">
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Username
+                </label>
+
+                <input
+                    type="text"
+                    name="username"
+                    class="form-control"
+                    placeholder="Enter username"
+                    required>
+
+            </div>
+
+            <div class="mb-4">
+
+                <label class="form-label">
+                    Password
+                </label>
+
+                <input
+                    type="password"
+                    name="password"
+                    class="form-control"
+                    placeholder="Enter password"
+                    required>
+
+            </div>
+
+            <div class="d-grid">
+
+                <button
+                    type="submit"
+                    class="btn btn-primary btn-lg">
+
+                    <i class="fas fa-sign-in-alt"></i>
+                    Login
+
+                </button>
+
+            </div>
+
+        </form>
+
+        <hr>
+
+        <p class="text-center mb-0">
+
+            Don't have an account?
+
+            <a href="{{ url_for('register') }}">
+                Register Here
+            </a>
+
+        </p>
+
+    </div>
+
+</div>
+
+{% endblock %}

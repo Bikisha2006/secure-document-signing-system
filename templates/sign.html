@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Sign Document{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-primary text-white"><h4>Sign: {{ document.original_name }}</h4></div>
+            <div class="card-body">
+                <p>Hash: <code>{{ document.sha256_hash }}</code></p>
+                <form method="POST">
+                    <button type="submit" class="btn btn-success w-100"><i class="fas fa-pen-nib"></i> Sign with Private Key</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

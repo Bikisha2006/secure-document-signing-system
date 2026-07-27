@@ -1,0 +1,218 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2 class="mb-4">
+        👋 Welcome, {{ current_user.username }}
+    </h2>
+
+    <div class="row">
+
+        {% if current_user.role == "admin" %}
+        <div class="col-lg-3 col-md-6 mb-4">
+            <div class="dashboard-widget widget-dark">
+                <div class="widget-icon">👥</div>
+                <div class="widget-number">{{ total_users }}</div>
+                <div class="widget-title">Total Users</div>
+            </div>
+        </div>
+        {% endif %}
+
+        <div class="col-lg-3 col-md-6 mb-4">
+            <div class="dashboard-widget widget-blue">
+                <div class="widget-icon">📄</div>
+                <div class="widget-number">{{ total_documents }}</div>
+                <div class="widget-title">Total Documents</div>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6 mb-4">
+            <div class="dashboard-widget widget-green">
+                <div class="widget-icon">✍</div>
+                <div class="widget-number">{{ signed_documents }}</div>
+                <div class="widget-title">Signed</div>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6 mb-4">
+            <div class="dashboard-widget widget-cyan">
+                <div class="widget-icon">✔</div>
+                <div class="widget-number">{{ verified_documents }}</div>
+                <div class="widget-title">Verified</div>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6 mb-4">
+            <div class="dashboard-widget widget-yellow">
+                <div class="widget-icon">⏳</div>
+                <div class="widget-number">{{ pending_documents }}</div>
+                <div class="widget-title">Pending</div>
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6 mb-4">
+            <div class="dashboard-widget widget-red">
+                <div class="widget-icon">🚨</div>
+                <div class="widget-number">{{ tampered_documents }}</div>
+                <div class="widget-title">Tampered</div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+
+            <a href="{{ url_for('upload_document') }}"
+               class="btn btn-primary">
+                📤 Upload Document
+            </a>
+
+            {% if documents %}
+            <a href="{{ url_for('audit_log', doc_id=documents[0].id) }}"
+               class="btn btn-secondary">
+                📜 Audit Logs
+            </a>
+            {% endif %}
+
+        </div>
+
+        <form method="GET"
+              action="{{ url_for('dashboard') }}"
+              class="d-flex">
+
+            <input
+                type="text"
+                name="search"
+                class="form-control me-2"
+                placeholder="Search filename..."
+                value="{{ search }}">
+
+            <button
+                class="btn btn-dark"
+                type="submit">
+                🔍 Search
+            </button>
+
+        </form>
+
+    </div>
+
+    <div class="card shadow">
+
+        <div class="card-header bg-dark text-white">
+            <h4 class="mb-0">
+                📑 Recent Documents
+            </h4>
+        </div>
+
+        <div class="card-body">
+
+            <table class="table table-hover align-middle">
+
+                <thead class="table-light">
+
+                    <tr>
+                        <th>Filename</th>
+                        <th>Status</th>
+                        <th>Uploaded</th>
+                        <th>Actions</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                {% for doc in recent_documents %}
+
+                    <tr>
+
+                        <td>{{ doc.original_name }}</td>
+
+                        <td>
+
+                            {% if doc.status == "signed" %}
+                                <span class="badge bg-success">Signed</span>
+
+                            {% elif doc.status == "verified" %}
+                                <span class="badge bg-info">Verified</span>
+
+                            {% elif doc.status == "tampered" %}
+                                <span class="badge bg-danger">Tampered</span>
+
+                            {% elif doc.status == "pending" %}
+                                <span class="badge bg-warning text-dark">Pending</span>
+
+                            {% else %}
+                                <span class="badge bg-secondary">
+                                    {{ doc.status }}
+                                </span>
+                            {% endif %}
+
+                        </td>
+
+                        <td>
+                            {{ doc.uploaded_at.strftime("%d %b %Y %H:%M") }}
+                        </td>
+
+                        <td>
+
+                            <a href="{{ url_for('verify_document', doc_id=doc.id) }}"
+                               class="btn btn-success btn-sm">
+                                ✔ Verify
+                            </a>
+
+                            <a href="{{ url_for('view_document', doc_id=doc.id) }}"
+                               class="btn btn-info btn-sm"
+                               target="_blank">
+                                👁 View
+                            </a>
+
+                            <a href="{{ url_for('download_document', doc_id=doc.id) }}"
+                               class="btn btn-warning btn-sm">
+                                ⬇ Download
+                            </a>
+
+                            <a href="{{ url_for('audit_log', doc_id=doc.id) }}"
+                               class="btn btn-primary btn-sm">
+                                📜 Audit
+                            </a>
+
+                            <a href="{{ url_for('delete_document', doc_id=doc.id) }}"
+                               class="btn btn-danger btn-sm"
+                               onclick="return confirm('Delete this document permanently?');">
+                                🗑 Delete
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                {% else %}
+
+                    <tr>
+
+                        <td colspan="4" class="text-center">
+                            No documents uploaded yet.
+                        </td>
+
+                    </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

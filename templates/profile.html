@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+
+{% block title %}My Profile{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <div class="auth-card">
+
+        <div class="auth-header">
+
+            <h2>
+                <i class="fas fa-user-circle"></i>
+                My Profile
+            </h2>
+
+            <p class="mb-0">
+                User Information & Statistics
+            </p>
+
+        </div>
+
+        <div class="auth-body">
+
+            <div class="text-center mb-4">
+
+                <i class="fas fa-user-circle"
+                   style="font-size:90px;color:#2563eb;"></i>
+
+                <h3 class="mt-3">
+                    {{ current_user.username }}
+                </h3>
+
+                <span class="badge bg-primary">
+                    {{ current_user.role|capitalize }}
+                </span>
+
+            </div>
+
+            <hr>
+
+            <div class="row text-center">
+
+                <div class="col-md-4">
+
+                    <div class="dashboard-widget widget-blue">
+
+                        <div class="widget-icon">
+                            📄
+                        </div>
+
+                        <div class="widget-number">
+                            {{ uploaded }}
+                        </div>
+
+                        <div class="widget-title">
+                            Uploaded
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <div class="dashboard-widget widget-green">
+
+                        <div class="widget-icon">
+                            ✍
+                        </div>
+
+                        <div class="widget-number">
+                            {{ signed }}
+                        </div>
+
+                        <div class="widget-title">
+                            Signed
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <div class="dashboard-widget widget-cyan">
+
+                        <div class="widget-icon">
+                            ✔
+                        </div>
+
+                        <div class="widget-number">
+                            {{ verified }}
+                        </div>
+
+                        <div class="widget-title">
+                            Verified
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

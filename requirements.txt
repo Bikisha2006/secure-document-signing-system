@@ -1,0 +1,12 @@
+flask
+cryptography
+minio
+werkzeug
+mysql-connector-python
+flask-login
+flask-bcrypt
+flask-sqlalchemy
+python-dateutil
+qrcode[pil]
+Pillow
+PyMySQL

@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block title %}Verification Result{% endblock %}
+
+{% block content %}
+
+<div class="auth-card">
+
+    {% if valid %}
+
+    <div class="auth-header bg-success">
+
+        <h2>
+            ✅ Signature Valid
+        </h2>
+
+    </div>
+
+    {% else %}
+
+    <div class="auth-header bg-danger">
+
+        <h2>
+            ❌ Signature Invalid
+        </h2>
+
+    </div>
+
+    {% endif %}
+
+    <div class="auth-body text-center">
+
+        {% if valid %}
+
+        <h3 class="text-success">
+
+            This document has NOT been modified.
+
+        </h3>
+
+        {% else %}
+
+        <h3 class="text-danger">
+
+            Warning! Document has been tampered with.
+
+        </h3>
+
+        {% endif %}
+
+        <hr>
+
+        <h5>
+
+            <strong>Document:</strong>
+
+            {{ document.original_name }}
+
+        </h5>
+
+        <br>
+
+        <a href="{{ url_for('dashboard') }}"
+           class="btn btn-primary">
+
+            ← Back to Dashboard
+
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

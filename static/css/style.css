@@ -1,0 +1,434 @@
+/* ===========================
+   GENERAL
+=========================== */
+
+body{
+    font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
+    background:#f5f7fb;
+    color:#222;
+    margin:0;
+    padding:0;
+}
+
+/* ===========================
+   NAVBAR
+=========================== */
+
+.navbar{
+    background:#071a44 !important;
+    padding:15px 0;
+    box-shadow:0 4px 15px rgba(0,0,0,.2);
+}
+
+.navbar-brand{
+    color:#fff !important;
+    font-size:28px;
+    font-weight:bold;
+}
+
+.nav-link{
+    color:#fff !important;
+    margin-left:15px;
+    transition:.3s;
+}
+
+.nav-link:hover{
+    color:#19c37d !important;
+}
+
+/* ===========================
+   HERO
+=========================== */
+
+.hero{
+    background:linear-gradient(135deg,#0b3d91,#19c37d);
+    color:white;
+    text-align:center;
+    padding:90px 20px;
+    border-radius:0 0 30px 30px;
+}
+
+.hero h1{
+    font-size:58px;
+    font-weight:bold;
+}
+
+.hero p{
+    font-size:22px;
+}
+
+/* ===========================
+   BUTTONS
+=========================== */
+
+.btn{
+    border-radius:12px;
+    font-weight:600;
+    padding:10px 20px;
+    transition:all .3s ease;
+    border:none;
+}
+
+.btn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 8px 20px rgba(0,0,0,.2);
+}
+
+/* Glowing Buttons */
+
+.btn-primary{
+    background:linear-gradient(135deg,#2563eb,#3b82f6);
+}
+
+.btn-primary:hover{
+    box-shadow:0 0 20px rgba(37,99,235,.5);
+}
+
+.btn-success{
+    background:linear-gradient(135deg,#059669,#10b981);
+}
+
+.btn-success:hover{
+    box-shadow:0 0 20px rgba(16,185,129,.5);
+}
+
+.btn-danger:hover{
+    box-shadow:0 0 20px rgba(239,68,68,.5);
+}
+
+.btn-warning{
+    color:white;
+}
+
+.btn-warning:hover{
+    box-shadow:0 0 20px rgba(245,158,11,.5);
+}
+
+.btn-info:hover{
+    box-shadow:0 0 20px rgba(6,182,212,.5);
+}
+
+/* ===========================
+   DASHBOARD CARDS
+=========================== */
+
+.card{
+    border:none;
+    border-radius:18px;
+    box-shadow:0 8px 22px rgba(0,0,0,.12);
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 15px 30px rgba(0,0,0,.18);
+}
+
+.card-body{
+    padding:30px;
+}
+
+.card h3{
+    font-size:34px;
+    font-weight:bold;
+}
+
+.card h5{
+    margin-top:10px;
+}
+
+
+
+/* ===========================
+   BADGES
+=========================== */
+
+.badge{
+    padding:8px 14px;
+    font-size:13px;
+    border-radius:30px;
+}
+
+/* ===========================
+   FORMS
+=========================== */
+
+.form-control{
+    border-radius:10px;
+    padding:12px;
+}
+
+.form-control:focus{
+    border-color:#19c37d;
+    box-shadow:0 0 0 .2rem rgba(25,195,125,.2);
+}
+
+.card input,
+.card select{
+    margin-bottom:15px;
+}
+
+/* ===========================
+   ALERTS
+=========================== */
+
+.alert{
+    border-radius:10px;
+    border:none;
+}
+
+/* ===========================
+   FOOTER
+=========================== */
+
+footer{
+    margin-top:60px;
+    background:#071a44;
+    color:white;
+    padding:25px;
+}
+
+footer p{
+    margin:5px;
+}
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+
+@media(max-width:768px){
+
+.hero h1{
+    font-size:40px;
+}
+
+.hero p{
+    font-size:18px;
+}
+
+.card{
+    margin-bottom:20px;
+}
+
+.table{
+    font-size:14px;
+}
+
+.btn{
+    margin-bottom:5px;
+}
+
+}/* ===========================
+   MODERN DASHBOARD WIDGETS
+=========================== */
+
+.dashboard-widget{
+    border-radius:20px;
+    padding:30px;
+    text-align:center;
+    color:white;
+    box-shadow:0 10px 30px rgba(0,0,0,.15);
+    transition:all .35s ease;
+}
+
+.dashboard-widget:hover{
+    transform:translateY(-8px) scale(1.03);
+    box-shadow:0 20px 40px rgba(0,0,0,.25);
+}
+
+.widget-icon{
+    font-size:50px;
+    margin-bottom:15px;
+}
+
+.widget-number{
+    font-size:42px;
+    font-weight:bold;
+}
+
+.widget-title{
+    font-size:18px;
+    opacity:.95;
+}
+
+/* Widget Colors */
+
+.widget-blue{
+    background:linear-gradient(135deg,#2563eb,#3b82f6);
+}
+
+.widget-green{
+    background:linear-gradient(135deg,#059669,#10b981);
+}
+
+.widget-cyan{
+    background:linear-gradient(135deg,#0891b2,#06b6d4);
+}
+
+.widget-yellow{
+    background:linear-gradient(135deg,#d97706,#f59e0b);
+}
+
+.widget-red{
+    background:linear-gradient(135deg,#dc2626,#ef4444);
+}
+
+.widget-dark{
+    background:linear-gradient(135deg,#111827,#374151);
+}
+
+/* ===========================
+   MODERN DASHBOARD WIDGETS
+=========================== */
+
+.dashboard-widget{
+    border-radius:20px;
+    padding:30px;
+    text-align:center;
+    color:white;
+    box-shadow:0 10px 30px rgba(0,0,0,.15);
+    transition:all .35s ease;
+}
+
+.dashboard-widget:hover{
+    transform:translateY(-8px) scale(1.03);
+    box-shadow:0 20px 40px rgba(0,0,0,.25);
+}
+
+.widget-icon{
+    font-size:50px;
+    margin-bottom:15px;
+}
+
+.widget-number{
+    font-size:42px;
+    font-weight:bold;
+}
+
+.widget-title{
+    font-size:18px;
+    opacity:.95;
+}
+
+/* Widget Colors */
+
+.widget-blue{
+    background:linear-gradient(135deg,#2563eb,#3b82f6);
+}
+
+.widget-green{
+    background:linear-gradient(135deg,#059669,#10b981);
+}
+
+.widget-cyan{
+    background:linear-gradient(135deg,#0891b2,#06b6d4);
+}
+
+.widget-yellow{
+    background:linear-gradient(135deg,#d97706,#f59e0b);
+}
+
+.widget-red{
+    background:linear-gradient(135deg,#dc2626,#ef4444);
+}
+
+.widget-dark{
+    background:linear-gradient(135deg,#111827,#374151);
+}
+/* ===========================
+   AUTHENTICATION PAGES
+=========================== */
+
+.auth-card{
+    max-width:500px;
+    margin:50px auto;
+    border:none;
+    border-radius:20px;
+    box-shadow:0 15px 35px rgba(0,0,0,.15);
+    overflow:hidden;
+}
+
+.auth-header{
+    background:linear-gradient(135deg,#071a44,#2563eb);
+    color:white;
+    padding:25px;
+    text-align:center;
+}
+
+.auth-body{
+    padding:35px;
+}
+
+.auth-title{
+    font-size:28px;
+    font-weight:bold;
+}
+
+.form-label{
+    font-weight:600;
+}
+
+.form-control{
+    border-radius:12px;
+    padding:12px;
+}
+
+.form-control:focus{
+    border-color:#2563eb;
+    box-shadow:0 0 12px rgba(37,99,235,.25);
+}
+/* ===========================
+   FILE UPLOAD
+=========================== */
+
+input[type="file"]{
+    padding:14px;
+    border-radius:12px;
+    border:2px dashed #3b82f6;
+    background:#f8fbff;
+}
+
+input[type="file"]:hover{
+    background:#eef6ff;
+}
+/* ===========================
+   SMOOTH PAGE ANIMATIONS
+=========================== */
+
+.container{
+    animation:fadeIn .5s ease;
+}
+
+@keyframes fadeIn{
+
+    from{
+        opacity:0;
+        transform:translateY(15px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+/* Better badges */
+
+.badge{
+    padding:8px 14px;
+    font-size:14px;
+    border-radius:20px;
+}
+
+/* Better cards */
+
+.card{
+    overflow:hidden;
+}
+
+/* Better shadows */
+
+.shadow{
+    box-shadow:0 15px 35px rgba(0,0,0,.12)!important;
+}

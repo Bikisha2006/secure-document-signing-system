@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}Upload Document{% endblock %}
+
+{% block content %}
+
+<div class="auth-card">
+
+    <div class="auth-header">
+
+        <h2 class="auth-title">
+            <i class="fas fa-cloud-upload-alt"></i>
+            Upload Document
+        </h2>
+
+        <p class="mb-0">
+            Upload a document for secure digital signing
+        </p>
+
+    </div>
+
+    <div class="auth-body">
+
+        <form method="POST"
+              enctype="multipart/form-data">
+
+            <div class="mb-4">
+
+                <label class="form-label">
+                    Select Document
+                </label>
+
+                <input
+                    type="file"
+                    class="form-control"
+                    name="document"
+                    required>
+
+            </div>
+
+            <div class="d-grid">
+
+                <button
+                    type="submit"
+                    class="btn btn-primary btn-lg">
+
+                    <i class="fas fa-upload"></i>
+                    Upload Document
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

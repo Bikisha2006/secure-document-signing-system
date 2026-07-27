@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}Verify Document{% endblock %}
+
+{% block content %}
+
+<div class="auth-card">
+
+    <div class="auth-header">
+
+        <h2 class="auth-title">
+            <i class="fas fa-check-circle"></i>
+            Verify Document
+        </h2>
+
+        <p class="mb-0">
+            Upload the document to verify its digital signature.
+        </p>
+
+    </div>
+
+    <div class="auth-body">
+
+        <h5 class="mb-4">
+
+            <strong>Document:</strong>
+
+            {{ document.original_name }}
+
+        </h5>
+
+        <form method="POST"
+              enctype="multipart/form-data">
+
+            <div class="mb-4">
+
+                <label class="form-label">
+
+                    Select Document
+
+                </label>
+
+                <input
+                    type="file"
+                    name="document"
+                    class="form-control"
+                    required>
+
+            </div>
+
+            <div class="d-grid">
+
+                <button
+                    class="btn btn-success btn-lg"
+                    type="submit">
+
+                    <i class="fas fa-check"></i>
+
+                    Verify Signature
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}
